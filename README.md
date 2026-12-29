@@ -1,201 +1,445 @@
-# Pizza Sales Performance Analysis
+<div align="center">
 
-An interactive Power BI project exploring sales performance, purchasing patterns, and product-level trends.
+# Pizza Sales Performance Analytics
 
-## Project Overview
+### Restaurant Business Intelligence | Sales & Demand Analysis
 
-This project analyses pizza sales through revenue, order volume, sales quantity, and average order metrics. It helps identify demand patterns and compare performance across pizza categories, sizes, and products.
+An interactive Power BI analytics project focused on
+revenue performance, customer purchasing patterns,
+product demand, and operational decision-making.
 
-The Power BI report contains two pages:
+![Power BI](https://img.shields.io/badge/Power_BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)
+![DAX](https://img.shields.io/badge/DAX-14213D?style=for-the-badge)
+![Power Query](https://img.shields.io/badge/Power_Query-217346?style=for-the-badge)
+![Business Intelligence](https://img.shields.io/badge/Business_Intelligence-DC2626?style=for-the-badge)
 
-- **Home:** Overall sales performance, monthly and weekday trends, and category and size comparisons.
-- **Best/Worst seller:** Top and bottom products across the metrics displayed in the report.
+[Dashboard](#dashboard-preview) •
+[Key Insights](#key-business-insights) •
+[DAX](#dax-measure-library) •
+[Download Project](#download-project)
 
-## Dashboard Preview
+</div>
 
-### Sales Overview
+---
 
-![Sales Overview Dashboard](screenshort%201.jpeg)
+## Executive Summary
 
-### Best and Worst Sellers
+This project transforms transactional pizza sales data
+into an interactive business intelligence reporting
+solution using Microsoft Power BI.
 
-![Best and Worst Sellers Dashboard](screenshort%202.jpeg)
+The analytical framework focuses on sales performance,
+customer purchasing patterns, product popularity,
+revenue contribution, and demand fluctuations.
 
-## Business Objectives
+The objective is to support evidence-based decisions
+in restaurant operations, inventory management,
+menu optimization, and promotional planning.
 
-- Track revenue, total orders, and pizzas sold.
-- Measure average order value and average pizzas per order.
-- Identify monthly and weekday demand patterns.
-- Compare revenue contributions across pizza categories and sizes.
-- Examine top- and bottom-performing products.
-- Develop recommendations for inventory, staffing, and promotions.
-
-## Tools and Technologies
-
-| Tool | Application |
-|---|---|
-| Power BI Desktop | Data modelling, visualisation, and interactive reporting |
-| Power Query | Data import, type conversion, and size-label transformation |
-| DAX | Calculation of sales performance measures |
-| Microsoft Excel | Source data format referenced by the template |
-
-## Dataset Structure
-
-The `pizza_sales` table contains the following fields:
-
-| Field | Description |
-|---|---|
-| `pizza_id` | Pizza sales record identifier |
-| `order_id` | Order identifier |
-| `pizza_name_id` | Pizza product code |
-| `quantity` | Number of pizzas in a sales record |
-| `order_date` | Date of the order |
-| `order_time` | Time of the order |
-| `unit_price` | Price per pizza |
-| `total_price` | Revenue recorded for the sales line |
-| `pizza_size` | Pizza size |
-| `pizza_category` | Pizza category |
-| `pizza_ingredients` | Ingredients associated with the pizza |
-| `pizza_name` | Pizza product name |
-
-An order may contain multiple sales records. Total orders are therefore calculated using a distinct count of `order_id`.
+---
 
 ## Key Performance Indicators
 
-| KPI | Dashboard Value |
-|---|---:|
-| Total Revenue | $817.86K |
-| Total Orders | 21.35K |
-| Total Pizzas Sold | 49.57K |
-| Average Order Value | $38.31 |
-| Average Pizzas per Order | 2.32 |
+<div align="center">
 
-> The figures above are rounded values displayed in the dashboard screenshots. They have not been independently recalculated from the source dataset.
+| Total Revenue | Total Orders | Total Pizzas Sold |
+|:-------------:|:------------:|:-----------------:|
+| **$817.86K** | **21.35K** | **49.57K** |
 
-## DAX Measures
+| Average Order Value | Average Pizzas per Order |
+|:-------------------:|:------------------------:|
+| **$38.31** | **2.32** |
 
-The following measures are included in the Power BI model:
+</div>
+
+> All figures represent rounded values displayed
+> in the published dashboard screenshots.
+
+---
+
+## Dashboard Preview
+
+### 01. Executive Sales Overview
+
+<div align="center">
+
+<img src="./screenshort%201.jpeg" alt="Pizza Sales Executive Dashboard" width="100%">
+
+</div>
+
+**Analytical Coverage**
+
+- Revenue and order performance
+- Average order value
+- Monthly sales fluctuations
+- Weekday demand patterns
+- Category-wise revenue contribution
+- Size-wise sales distribution
+- Interactive category, size, and month filters
+
+---
+
+### 02. Best & Worst Product Performance
+
+<div align="center">
+
+<img src="./screenshort%202.jpeg" alt="Pizza Product Performance Dashboard" width="100%">
+
+</div>
+
+**Analytical Coverage**
+
+- Top five products by revenue
+- Bottom five products by revenue
+- Product-level sales volume
+- Comparative product rankings
+- Interactive product performance analysis
+
+---
+
+## Business Objectives
+
+The project addresses the following business questions:
+
+- How much revenue does the pizza business generate?
+- What is the average customer order value?
+- Which weekdays experience the highest demand?
+- Which pizza categories contribute most to sales?
+- Which pizza sizes generate the highest revenue?
+- Which products demonstrate stronger or weaker performance?
+- How can sales insights support operational planning?
+
+---
+
+## Dataset Overview
+
+The report references a transactional table
+named `pizza_sales`.
+
+| Field | Description |
+|:------|:------------|
+| pizza_id | Sales record identifier |
+| order_id | Unique order identifier |
+| pizza_name_id | Pizza product code |
+| quantity | Number of pizzas purchased |
+| order_date | Transaction date |
+| order_time | Transaction time |
+| unit_price | Price per pizza |
+| total_price | Transaction-line revenue |
+| pizza_size | Pizza size |
+| pizza_category | Product category |
+| pizza_ingredients | Product ingredients |
+| pizza_name | Product name |
+
+### Data Granularity
+
+Each record represents a pizza sales transaction line.
+
+A single order may contain multiple transaction lines.
+Therefore, total orders must be calculated using
+a distinct count of order identifiers.
+
+---
+
+## Analytical Workflow
+
+```mermaid
+flowchart LR
+    A[Excel Source] --> B[Power Query]
+    B --> C[Data Transformation]
+    C --> D[Power BI Model]
+    D --> E[DAX Measures]
+    E --> F[Dashboard]
+    F --> G[Business Insights]
+    G --> H[Recommendations]
+```
+
+---
+
+## Data Preparation
+
+The documented transformation process includes:
+
+- Importing the Excel source worksheet.
+- Promoting column headers.
+- Assigning appropriate data types.
+- Standardizing pizza size labels.
+- Preparing transaction fields for analysis.
+- Creating calculated sales measures.
+- Developing interactive dashboard filters.
+
+---
+
+## DAX Measure Library
+
+The following examples use the documented table
+and field names.
+
+Ratio measures are presented with the recommended
+`DIVIDE()` implementation for safer calculations.
+
+### Total Revenue
 
 ```dax
 Total Revenue =
 SUM(pizza_sales[total_price])
-
-Total order =
-DISTINCTCOUNT(pizza_sales[order_id])
-
-Avg Order value =
-[Total Revenue] / [Total order]
-
-Total Pizza Sold =
-SUM(pizza_sales[quantity])
-
-Avg Pizza Per Order =
-[Total Pizza Sold] / [Total order]
 ```
 
-For a future model update, `DIVIDE()` can be used in the two ratio measures to handle zero denominators safely.
+### Total Orders
 
-## Analysis Workflow
+```dax
+Total Orders =
+DISTINCTCOUNT(pizza_sales[order_id])
+```
 
-1. Import the Excel worksheet into Power BI.
-2. Promote the first row to column headers.
-3. Assign appropriate data types to the dataset fields.
-4. Transform pizza size labels using Power Query.
-5. Create DAX measures for the main sales indicators.
-6. Build monthly, weekday, category, size, and product-level visualisations.
-7. Add slicers for pizza category, pizza size, and month.
-8. Organise the report into overview and product-performance pages.
+### Total Pizzas Sold
 
-## Key Findings
+```dax
+Total Pizzas Sold =
+SUM(pizza_sales[quantity])
+```
 
-### Weekday Sales Performance
+### Average Order Value
 
-Friday records the highest displayed sales volume at approximately **8.2K pizzas**, while Sunday records the lowest at approximately **6.0K**.
+```dax
+Average Order Value =
+DIVIDE(
+    [Total Revenue],
+    [Total Orders],
+    0
+)
+```
 
-This pattern suggests reviewing staffing and ingredient preparation against weekday demand.
+### Average Pizzas per Order
 
-### Revenue by Pizza Category
+```dax
+Average Pizzas per Order =
+DIVIDE(
+    [Total Pizzas Sold],
+    [Total Orders],
+    0
+)
+```
 
-| Category | Revenue Share |
-|---|---:|
+> These examples include proposed DAX improvements.
+> The existing Power BI template has not been modified.
+
+---
+
+## KPI Definitions
+
+| KPI | Calculation |
+|:----|:------------|
+| Total Revenue | Sum of total transaction prices |
+| Total Orders | Distinct count of order IDs |
+| Total Pizzas Sold | Sum of pizza quantities |
+| Average Order Value | Total Revenue / Total Orders |
+| Average Pizzas per Order | Total Pizzas Sold / Total Orders |
+
+---
+
+## Key Business Insights
+
+### 01 — Weekday Demand Intelligence
+
+Friday records the highest displayed sales volume,
+approximately **8.2K pizzas**.
+
+Sunday records the lowest volume,
+approximately **6.0K pizzas**.
+
+| Weekday | Approximate Pizzas Sold |
+|:--------|-----------------------:|
+| Friday | 8.2K |
+| Saturday | 7.5K |
+| Thursday | 7.5K |
+| Tuesday | 6.9K |
+| Wednesday | 6.9K |
+| Monday | 6.5K |
+| Sunday | 6.0K |
+
+**Business Implication:** Align staffing schedules
+and ingredient preparation with observed demand patterns.
+
+---
+
+### 02 — Category-wise Revenue Performance
+
+| Pizza Category | Revenue Contribution |
+|:---------------|---------------------:|
 | Classic | 26.91% |
 | Supreme | 25.46% |
 | Chicken | 23.96% |
 | Veggie | 23.68% |
 
-Classic generates the largest revenue share and also leads category sales volume, with approximately **15K pizzas sold**.
+Classic pizzas generate the largest individual
+revenue contribution and the highest displayed
+category sales volume.
 
-Percentages are rounded and may not sum to exactly 100%.
+**Business Implication:** Maintain appropriate
+inventory availability for high-demand categories.
 
-### Revenue by Pizza Size
+---
 
-| Size | Revenue Share |
-|---|---:|
+### 03 — Pizza Size Performance
+
+| Pizza Size | Revenue Contribution |
+|:-----------|---------------------:|
 | Large | 45.89% |
 | Medium | 30.49% |
 | Small | 21.77% |
 
-Large pizzas contribute the greatest share of revenue. These figures represent sales contribution; profitability requires additional cost data.
+Large pizzas contribute approximately 46%
+of the total displayed revenue.
 
-### Monthly Sales Patterns
+Other sizes account for the remaining share.
 
-Monthly pizza sales are approximately **3.9K–4.4K** in the displayed chart. September, October, and December are near the lower end of the range.
+**Business Implication:** Evaluate size-based
+menu pricing and promotional opportunities
+alongside ingredient costs.
 
-The February tooltip displays **3,961 pizzas sold**.
+---
 
-### Product-Level Performance
+### 04 — Monthly Sales Patterns
 
-The Best/Worst seller page displays top and bottom products by revenue and the sales metrics labelled in the report.
+Monthly pizza sales generally range between
+approximately 3.9K and 4.4K units.
 
-The displayed revenue rankings range from approximately **$43K** for the leading products to approximately **$12K** for the lowest-ranked product.
+September, October, and December appear near
+the lower end of the displayed sales range.
 
-Product names are truncated in the screenshot. Full product names and the distinction between **Pizza Sold** and **Pizza Qty** should be confirmed in Power BI before reporting detailed product rankings.
+**Business Implication:** Investigate seasonal demand
+patterns before introducing targeted promotions.
 
-## Business Recommendations
+---
 
-- Align staffing and ingredient preparation with higher Friday demand.
-- Maintain adequate inventory for Classic pizzas and Large sizes.
-- Investigate lower-volume months before introducing targeted promotions.
-- Review lower-performing products alongside pricing, costs, and customer demand.
-- Include ingredient costs and margins in future profitability analysis.
+### 05 — Product Performance
 
-These recommendations are proposed actions based on the displayed patterns. Their business impact has not been measured.
+The product ranking dashboard shows a substantial
+variation in revenue between leading and lower-ranked
+pizza products.
 
-## Repository Contents
+- Leading products generate approximately $43K in revenue.
+- The lowest-ranked displayed product generates
+  approximately $12K in revenue.
 
-| File | Description |
-|---|---|
-| `pizza sales analysis  .pbit` | Power BI report template |
-| `screenshort 1.jpeg` | Sales overview dashboard screenshot |
-| `screenshort 2.jpeg` | Best and worst sellers dashboard screenshot |
-| `README.md` | Project overview, methodology, and findings |
+**Business Implication:** Review product pricing,
+customer demand, ingredient costs, and menu positioning.
+
+Revenue rankings alone do not establish profitability.
+
+---
+
+## Strategic Business Recommendations
+
+| Business Area | Recommended Action |
+|:--------------|:-------------------|
+| Workforce Planning | Align staffing with higher-demand weekdays |
+| Inventory Management | Prioritize ingredients for popular products |
+| Menu Optimization | Evaluate low-performing pizza products |
+| Revenue Growth | Explore size-based promotional strategies |
+| Marketing | Investigate lower-volume periods |
+| Profitability | Introduce ingredient cost and margin analysis |
+| Operations | Develop hourly demand analysis |
+
+---
+
+## Tools & Technologies
+
+| Technology | Application |
+|:-----------|:------------|
+| Microsoft Power BI | Business intelligence reporting |
+| Power Query | Data import and transformation |
+| DAX | KPI and analytical measure development |
+| Microsoft Excel | Referenced source data format |
+| Interactive Slicers | Dynamic report filtering |
+
+---
+
+## Repository Structure
+
+```text
+Pizza-Sales-Performance-Analysis-power-bi-/
+│
+├── pizza sales analysis  .pbit
+├── screenshort 1.jpeg
+├── screenshort 2.jpeg
+└── README.md
+```
+
+---
+
+## Download Project
+
+<div align="center">
+
+[![Download Power BI Template](https://img.shields.io/badge/Download_Power_BI_Template-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)](./pizza%20sales%20analysis%20%20.pbit)
+
+[![View Repository](https://img.shields.io/badge/View_GitHub_Repository-181717?style=for-the-badge&logo=github)](https://github.com/junaed-bogdadi/Pizza-Sales-Performance-Analysis-power-bi-)
+
+</div>
+
+---
 
 ## How to Open the Project
 
-1. Download or clone this repository.
-2. Open `pizza sales analysis  .pbit` in Power BI Desktop.
-3. Open Power Query and update the Excel file path in the Source step.
-4. Connect to a compatible workbook containing the `pizza_sales` worksheet.
-5. Apply the changes and refresh the report.
+1. Download the Power BI template.
+2. Open the `.pbit` file in Microsoft Power BI Desktop.
+3. Provide a compatible Excel source workbook.
+4. Open Power Query Editor if the source path needs updating.
+5. Modify the Source step to reference the local workbook.
+6. Ensure the workbook contains the expected
+   `pizza_sales` worksheet and required fields.
+7. Apply changes and refresh the report.
+8. Explore the dashboard using interactive filters.
 
-> The template references an Excel file on the author's local computer. The source dataset is not included in this repository, so data refresh requires a compatible source file.
+> **Important:** The source dataset is not included
+> in this repository. The `.pbit` template requires
+> a compatible data source to refresh and display results.
 
-## Limitations and Future Improvements
+---
 
-- Include the source dataset where its licence permits sharing.
-- Document the dataset source and reporting period.
-- Correct the `Mediu` size label to `Medium`.
-- Use exact-value replacements when standardising pizza size codes.
-- Replace the fixed local file path with a configurable parameter.
-- Use `DIVIDE()` for ratio measures.
-- Validate missing values, duplicate records, and revenue calculations.
-- Clarify the difference between the Pizza Sold and Pizza Qty charts.
-- Improve screenshot readability by displaying full KPI labels and product names.
-- Add hourly demand analysis using `order_time`.
-- Incorporate cost data for profitability analysis.
+## Analytical Limitations
 
-## Author
+- Dashboard KPI values are rounded.
+- The source dataset is not publicly included.
+- Calculations have not been independently reproduced.
+- Product names are truncated in the screenshots.
+- Pizza Sold and Pizza Qty chart definitions
+  require further clarification.
+- Revenue contribution does not represent profit margin.
+- Observed sales patterns do not establish causation.
 
-**Junaed Bogdadi**
+---
 
-[GitHub Profile](https://github.com/junaed-bogdadi)
+## Future Enhancements
+
+- Parameterized data source connections
+- Standardized pizza size labels
+- Consistent KPI and chart naming
+- Automated data quality validation
+- Hourly demand and rush-hour analysis
+- Ingredient-level inventory analysis
+- Product profitability and contribution margin
+- Sales forecasting
+- Improved dashboard accessibility and readability
+
+---
+
+## About the Author
+
+<div align="center">
+
+### Junaed Bogdadi
+
+**Data Analytics & Business Intelligence Portfolio**
+
+Power BI · Microsoft Excel · Data Visualization
+
+[![GitHub](https://img.shields.io/badge/GitHub-Junaed_Bogdadi-181717?style=for-the-badge&logo=github)](https://github.com/junaed-bogdadi)
+
+---
+
+**Turning Transactional Data into Actionable Business Intelligence**
+
+</div>
